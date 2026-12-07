@@ -1,0 +1,245 @@
+:root {
+  color-scheme: dark;
+  --bg-canvas: #060814;
+  --bg-surface: rgba(12, 17, 34, 0.72);
+  --bg-surface-hover: rgba(18, 25, 48, 0.86);
+  --border-subtle: rgba(148, 163, 184, 0.16);
+  --border-hover: rgba(192, 132, 252, 0.5);
+  --text-primary: #f8fafc;
+  --text-secondary: #a5b4fc;
+  --accent-violet: #a855f7;
+  --accent-fuchsia: #ec4899;
+  --accent-cyan: #22d3ee;
+  --accent-emerald: #34d399;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Futuristic subtle tech grid */
+.tech-grid-overlay {
+  background-image:
+    linear-gradient(rgba(56, 189, 248, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(168, 85, 247, 0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 40%, #000 45%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 80% at 50% 40%, #000 45%, transparent 100%);
+  animation: gridDrift 64s linear infinite;
+}
+
+/* Soft holographic scanline beam */
+.tech-scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 180px;
+  background: linear-gradient(
+    180deg,
+    rgba(34, 211, 238, 0) 0%,
+    rgba(34, 211, 238, 0.06) 50%,
+    rgba(168, 85, 247, 0.07) 60%,
+    rgba(236, 72, 153, 0) 100%
+  );
+  animation: scanSweep 26s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+/* Floating neon energy orbs */
+.tech-orb-1 {
+  animation: orbFloatOne 42s ease-in-out infinite;
+}
+
+.tech-orb-2 {
+  animation: orbFloatTwo 48s ease-in-out infinite;
+}
+
+.tech-orb-3 {
+  animation: orbFloatThree 45s ease-in-out infinite;
+}
+
+/* Animated SVG circuit trace pulses */
+.circuit-pulse {
+  stroke-dasharray: 120 980;
+  stroke-dashoffset: 1100;
+  animation: circuitFlow 20s linear infinite;
+}
+
+.circuit-pulse-reverse {
+  stroke-dasharray: 100 960;
+  stroke-dashoffset: -1060;
+  animation: circuitFlowReverse 24s linear infinite;
+}
+
+.circuit-pulse-slow {
+  stroke-dasharray: 140 1080;
+  stroke-dashoffset: 1220;
+  animation: circuitFlow 28s linear infinite 4s;
+}
+
+/* Luminous gradient button hover shimmer */
+.vibrant-gradient-btn {
+  background: linear-gradient(120deg, #8b5cf6 0%, #ec4899 50%, #06b6d4 100%);
+  background-size: 200% 200%;
+  animation: gradientShift 12s ease infinite;
+}
+
+/* Smooth entrance animations */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gridDrift {
+  0% {
+    background-position: 0 0, 0 0;
+  }
+  100% {
+    background-position: 56px 56px, 56px 56px;
+  }
+}
+
+@keyframes scanSweep {
+  0% {
+    transform: translateY(-220px);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(105vh);
+    opacity: 0;
+  }
+}
+
+@keyframes orbFloatOne {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(55px, 38px, 0) scale(1.08);
+  }
+}
+
+@keyframes orbFloatTwo {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-48px, 50px, 0) scale(1.1);
+  }
+}
+
+@keyframes orbFloatThree {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(40px, -45px, 0) scale(1.07);
+  }
+}
+
+@keyframes circuitFlow {
+  0% {
+    stroke-dashoffset: 1100;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes circuitFlowReverse {
+  0% {
+    stroke-dashoffset: -1060;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes gradientShift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes progressSheen {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeSlideUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tech-grid-overlay,
+  .tech-scanline,
+  .tech-orb-1,
+  .tech-orb-2,
+  .tech-orb-3,
+  .circuit-pulse,
+  .vibrant-gradient-btn {
+    animation: none;
+  }
+}
+
+/* Vibrant dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #060814;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(168, 85, 247, 0.55), rgba(34, 211, 238, 0.55));
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(236, 72, 153, 0.75), rgba(34, 211, 238, 0.75));
+}
